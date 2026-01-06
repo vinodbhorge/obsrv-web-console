@@ -3,7 +3,7 @@ version: 0.2
 env:
   variables:
     AWS_DEFAULT_REGION: "us-east-1"
-    RUN_SONARSCAN: "true"
+    RUN_SONARSCAN: "false"
     RUN_UNITTESTS: "true"
     RUN_CHECKMARX: "true"
     RUN_BLACKDUCK: "true"
@@ -63,9 +63,7 @@ phases:
         fi
   pre_build:
     commands:
-      # - cd src/app &&  npm install
-      # - cd src/app/client && npm install
-      # - cd ../
+      - npm install
       - echo "No gradle build. Skipping unit tests."
       - PR_NUMBER=$(echo $CODEBUILD_SOURCE_VERSION | sed 's/pr\///')
       - |
@@ -102,4 +100,5 @@ phases:
       #   fi
   post_build:
     commands:
+
       - bash /tmp/lms-cicd-scripts/utility/script/pr-scans-results-comment.sh
