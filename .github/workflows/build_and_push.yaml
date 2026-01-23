@@ -1,0 +1,43 @@
+name: Build and Push
+run-name: Build and Push for ${{ github.ref }}
+on:
+  push:
+    branches:
+      - feature/obsrv-service
+    tags:
+      - '*'
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  build-web-console-image:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Login to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Get build number
+        id: build-number
+        run: echo "BUILD_NUMBER=${{ github.run_number }}" >> $GITHUB_OUTPUT
+
+      - name: Build docker image and push
+        uses: docker/build-push-action@v5
+        with:
+          file: ./Dockerfile
+          push: true
+          tags: |
+            522814700227.dkr.ecr.us-east-1.amazonaws.com/lms_sb_obsrv_web_console:web-console-latest-${{ steps.build-number.outputs.BUILD_NUMBER }}
+
+
