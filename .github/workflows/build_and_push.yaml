@@ -46,7 +46,7 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: |
-            522814700227.dkr.ecr.us-east-1.amazonaws.com/lms_sb_obsrv_web_console:${{ steps.image-tag.outputs.IMAGE_TAG }}
+            061051225269.dkr.ecr.us-east-1.amazonaws.com/lms_sb_obsrv_web_console:${{ steps.image-tag.outputs.IMAGE_TAG }}
 
       - name: Create Git tag
         run: |
