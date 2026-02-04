@@ -7,9 +7,6 @@ export default {
     name: 'dataset:exists',
     handler: () => async (request: Request, response: Response, next: NextFunction) => {
         let { datasetId } = request.params;
-        if (typeof datasetId === 'string') {
-            datasetId = datasetId.replace(/[^\w.-]/g, '');
-        }
         try {
             const liveDataset = await Promise.allSettled([fetchDataset({ datasetId })])
             if (liveDataset[0].status == 'fulfilled') {
