@@ -1,24 +1,8 @@
 import { NextFunction, Request, Response } from 'express';
-import he from 'he';
 import _ from 'lodash';
 import { fetchDataset, generateJsonSchema, fetchDatasetSourceConfig } from '../services/dataset';
 import { DatasetStatus, DatasetType } from '../types';
-
-// Helper function to encode string values in an object recursively
-const encodeObjectStrings = (obj: any): any => {
-    if (typeof obj === 'string') {
-        return he.encode(obj);
-    } else if (Array.isArray(obj)) {
-        return obj.map(encodeObjectStrings);
-    } else if (obj !== null && typeof obj === 'object') {
-        const encoded: any = {};
-        for (const key in obj) {
-            encoded[key] = encodeObjectStrings(obj[key]);
-        }
-        return encoded;
-    }
-    return obj;
-};
+import { encodeObjectStrings } from '../../shared/utils/xssProtection';
 
 const getDedupeState = (existing_client_state: Record<string, any>) => (dataset: Record<string, any>) => {
     const dedupeConfig = _.get(dataset, 'dedup_config') || {};

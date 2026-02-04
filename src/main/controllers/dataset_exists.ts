@@ -1,23 +1,7 @@
 import { NextFunction, Request, Response } from "express";
-import * as he from "he";
 import _ from "lodash";
 import { fetchDataset, fetchDraftDataset } from "../services/dataset";
-
-// Helper function to encode string values in an object recursively
-const encodeObjectStrings = (obj: any): any => {
-    if (typeof obj === 'string') {
-        return he.encode(obj);
-    } else if (Array.isArray(obj)) {
-        return obj.map(encodeObjectStrings);
-    } else if (obj !== null && typeof obj === 'object') {
-        const encoded: any = {};
-        for (const key in obj) {
-            encoded[key] = encodeObjectStrings(obj[key]);
-        }
-        return encoded;
-    }
-    return obj;
-};
+import { encodeObjectStrings } from "../../shared/utils/xssProtection";
 
 export default {
     name: 'dataset:exists',

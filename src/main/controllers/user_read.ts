@@ -1,9 +1,9 @@
 import { NextFunction, Request, Response } from 'express';
 import _ from 'lodash';
-import he from 'he';
 import userService from '../services/oauthUsers';
 import { transform } from '../../shared/utils/transformResponse';
 import appConfig from '../../shared/resources/appConfig';
+import { encodeObjectStrings } from '../../shared/utils/xssProtection';
 
 const authenticationType = appConfig.AUTHENTICATION_TYPE;
 
@@ -40,11 +40,7 @@ export default {
             const { password, ...userInfo } = user;
             
             // Encode user info to prevent XSS
-            const encodedUserInfo: Record<string, any> = Object.keys(userInfo).reduce((acc, key) => {
-                const value = userInfo[key];
-                acc[key] = typeof value === 'string' ? he.encode(value) : value;
-                return acc;
-            }, {} as Record<string, any>);
+            const encodedUserInfo = encodeObjectStrings(userInfo);
             
             const responseData = {
                 id: 'api.user.read',
