@@ -9,7 +9,7 @@ export default {
             let { kafkaBrokers, topic } = request.body;
             
             if (!kafkaBrokers || !topic) {
-                return response.status(400).send({ error: "kafkaBrokers and topic are required" });
+                return response.status(400).send({ error: he.encode("kafkaBrokers and topic are required") });
             }
             
             kafkaBrokers = he.decode(kafkaBrokers);
@@ -22,7 +22,7 @@ export default {
             response.status(200).send(result);
         } catch (error: any) {
             console.log(error?.message);
-            response.status(500).send({ error: "Failed to establish connection to the client" });
+            response.status(500).send({ error: he.encode("Failed to establish connection to the client") });
         }
     }
 };

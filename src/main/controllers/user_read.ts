@@ -38,9 +38,17 @@ export default {
             const sessionUserName = sessionUserDetails?.sessionUserName;
             const user = await userService.find({ user_name: sessionUserName });
             const { password, ...userInfo } = user;
+            
+            // Encode user info to prevent XSS
+            const encodedUserInfo = Object.keys(userInfo).reduce((acc, key) => {
+                const value = userInfo[key];
+                acc[key] = typeof value === 'string' ? he.encode(value) : value;
+                return acc;
+            }, {} as any);
+            
             const responseData = {
                 id: 'api.user.read',
-                result: userInfo,
+                result: encodedUserInfo,
             };
             const { fields } = _.get(request, ['query']);
             const includeToken = _.toLower(_.toString(fields)) === 'user_token';

@@ -1,11 +1,13 @@
 import { NextFunction, Request, Response } from "express";
 import * as he from "he";
+import _ from "lodash";
 import { fetchDataset, fetchDraftDataset } from "../services/dataset";
 
 export default {
     name: 'dataset:exists',
     handler: () => async (request: Request, response: Response, next: NextFunction) => {
         let { datasetId } = request.params;
+        datasetId = he.encode(datasetId);
         try {
             const liveDataset = await Promise.allSettled([fetchDataset({ datasetId })])
             if (liveDataset[0].status == 'fulfilled') {

@@ -224,6 +224,7 @@ export default {
     handler: () => async (request: Request, response: Response, next: NextFunction) => {
         let { datasetId } = request.params;
         let { status } = request.query;
+        datasetId = he.encode(datasetId);
         datasetId = status === "Live" ? _.split(datasetId, '.', 1)[0] : datasetId
         try {
             const dataset = await fetchDataset({ datasetId, status });
