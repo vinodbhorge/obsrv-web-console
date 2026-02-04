@@ -46,7 +46,7 @@ const keycloakConfig = {
 };
 
 const authProvider = authProviderFactory(authenticationType, keycloakConfig, sessionStore);
-app.use(authProvider.init())
+app.use(authProvider.init());
 app.use(helmet({
   hsts: {
     maxAge: 31536000, // 1 year in seconds
