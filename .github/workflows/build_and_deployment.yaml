@@ -110,3 +110,4 @@ jobs:
           terragrunt apply -auto-approve --target=module.dataset_api \
           -var dataset_api_container_registry=${{ secrets.DOCKERHUB_USERNAME }} \
           -var dataset_api_image_tag=${{ github.ref_name }}
+
