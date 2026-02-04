@@ -2,7 +2,6 @@ import { NextFunction, Request, Response } from 'express';
 import _ from 'lodash';
 import userService from '../services/oauthUsers';
 import { transform } from '../../shared/utils/transformResponse';
-import * as he from 'he';
 
 export default {
     name: 'user:list',

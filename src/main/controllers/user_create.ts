@@ -4,7 +4,6 @@ import _ from 'lodash';
 import appConfig from '../../shared/resources/appConfig';
 import { userCreateWithKeycloak } from '../services/keycloak';
 import { userCreateAsBasic } from '../services/basic';
-import * as he from 'he';
 
 const authenticationType = appConfig.AUTHENTICATION_TYPE;
 

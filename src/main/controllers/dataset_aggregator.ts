@@ -2,7 +2,6 @@ import { NextFunction, Request, Response } from 'express';
 import _ from 'lodash';
 import { fetchDataset, generateJsonSchema, fetchDatasetSourceConfig } from '../services/dataset';
 import { DatasetStatus, DatasetType } from '../types';
-import * as he from 'he';
 
 const getDedupeState = (existing_client_state: Record<string, any>) => (dataset: Record<string, any>) => {
     const dedupeConfig = _.get(dataset, 'dedup_config') || {};

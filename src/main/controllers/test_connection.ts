@@ -1,6 +1,5 @@
 import { NextFunction, Request, Response } from "express";
 import { Kafka } from "kafkajs";
-import * as he from 'he';
 
 export default {
     name: 'connector:test',
