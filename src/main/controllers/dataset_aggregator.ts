@@ -4,6 +4,22 @@ import _ from 'lodash';
 import { fetchDataset, generateJsonSchema, fetchDatasetSourceConfig } from '../services/dataset';
 import { DatasetStatus, DatasetType } from '../types';
 
+// Helper function to encode string values in an object recursively
+const encodeObjectStrings = (obj: any): any => {
+    if (typeof obj === 'string') {
+        return he.encode(obj);
+    } else if (Array.isArray(obj)) {
+        return obj.map(encodeObjectStrings);
+    } else if (obj !== null && typeof obj === 'object') {
+        const encoded: any = {};
+        for (const key in obj) {
+            encoded[key] = encodeObjectStrings(obj[key]);
+        }
+        return encoded;
+    }
+    return obj;
+};
+
 const getDedupeState = (existing_client_state: Record<string, any>) => (dataset: Record<string, any>) => {
     const dedupeConfig = _.get(dataset, 'dedup_config') || {};
     const { drop_duplicates = false, dedup_key } = dedupeConfig;
@@ -224,7 +240,6 @@ export default {
     handler: () => async (request: Request, response: Response, next: NextFunction) => {
         let { datasetId } = request.params;
         let { status } = request.query;
-        datasetId = he.encode(datasetId);
         datasetId = status === "Live" ? _.split(datasetId, '.', 1)[0] : datasetId
         try {
             const dataset = await fetchDataset({ datasetId, status });
@@ -241,7 +256,7 @@ export default {
             const datasetSourceConfigs = await fetchDatasetSourceConfig(payload);
             const context = { dataset, transformations, datasetSourceConfigs };
             const state = await generateDatasetState(context);
-            response.status(200).json(state)
+            response.status(200).json(encodeObjectStrings(state))
         } catch (error) {
             next(error);
         }

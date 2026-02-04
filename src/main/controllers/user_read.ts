@@ -40,11 +40,11 @@ export default {
             const { password, ...userInfo } = user;
             
             // Encode user info to prevent XSS
-            const encodedUserInfo = Object.keys(userInfo).reduce((acc, key) => {
+            const encodedUserInfo: Record<string, any> = Object.keys(userInfo).reduce((acc, key) => {
                 const value = userInfo[key];
                 acc[key] = typeof value === 'string' ? he.encode(value) : value;
                 return acc;
-            }, {} as any);
+            }, {} as Record<string, any>);
             
             const responseData = {
                 id: 'api.user.read',
