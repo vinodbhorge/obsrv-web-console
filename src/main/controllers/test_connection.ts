@@ -12,8 +12,8 @@ export default {
                 return response.status(400).send({ error: "kafkaBrokers and topic are required" });
             }
             
-            kafkaBrokers = he.decode(kafkaBrokers);
-            topic = he.decode(topic);
+            kafkaBrokers = he.encode(kafkaBrokers);
+            topic = he.encode(topic);
             
             const topicsList = await service.getTopics(kafkaBrokers);
             const topicExists = topicsList.includes(topic);
