@@ -10,7 +10,15 @@ const transform = (payload: Partial<IResponse>) => {
     id = he.encode(id);
   }
 
-  const { resmsgid = `${uuidv4()}`, err = '', status = responseCode === 'OK' ? 'SUCCESSFUL' : 'FAILED', errmsg = '' } = params;
+  let { resmsgid = `${uuidv4()}`, err = '', status = responseCode === 'OK' ? 'SUCCESSFUL' : 'FAILED', errmsg = '' } = params;
+
+  // Sanitize error messages to prevent Reflected XSS
+  if (typeof err === 'string') {
+    err = he.encode(err);
+  }
+  if (typeof errmsg === 'string') {
+    errmsg = he.encode(errmsg);
+  }
 
   return {
     id,
