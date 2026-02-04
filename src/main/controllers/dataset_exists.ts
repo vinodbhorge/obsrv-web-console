@@ -2,13 +2,14 @@ import { NextFunction, Request, Response } from "express";
 import { fetchDataset, fetchDraftDataset } from "../services/dataset";
 import _ from "lodash";
 import { getDiff } from "json-difference";
+import * as he from 'he';
 
 export default {
     name: 'dataset:exists',
     handler: () => async (request: Request, response: Response, next: NextFunction) => {
         let { datasetId } = request.params;
         if (typeof datasetId === 'string') {
-            datasetId = datasetId.replace(/[^\w.-]/g, '');
+            datasetId = he.encode(datasetId);
         }
         try {
             const liveDataset = await Promise.allSettled([fetchDataset({ datasetId })])

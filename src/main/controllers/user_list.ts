@@ -2,13 +2,14 @@ import { NextFunction, Request, Response } from 'express';
 import _ from 'lodash';
 import userService from '../services/oauthUsers';
 import { transform } from '../../shared/utils/transformResponse';
+import * as he from 'he';
 
 export default {
     name: 'user:list',
     handler: () => async (request: Request, response: Response, next: NextFunction) => {
         try {
             const apiId = _.get(request, ['body', 'id']);
-            const sanitizedId = typeof apiId === 'string' ? apiId.replace(/[^\w.-]/g, '') : apiId;
+            const sanitizedId = typeof apiId === 'string' ? he.encode(apiId) : apiId;
             const user = _.get(request, ['body', 'request']);
             const result = await userService.findAll(user);
 

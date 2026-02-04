@@ -4,6 +4,7 @@ import _ from 'lodash';
 import appConfig from '../../shared/resources/appConfig';
 import { userCreateWithKeycloak } from '../services/keycloak';
 import { userCreateAsBasic } from '../services/basic';
+import * as he from 'he';
 
 const authenticationType = appConfig.AUTHENTICATION_TYPE;
 
@@ -12,7 +13,7 @@ export default {
     handler: () => async (req: Request, res: Response, next: NextFunction) => {
         try {
             const apiId = _.get(req, ['body', 'id']);
-            const sanitizedId = typeof apiId === 'string' ? apiId.replace(/[<>]/g, '') : apiId;
+            const sanitizedId = typeof apiId === 'string' ? he.encode(apiId) : apiId;
             const userRequest = _.get(req, ['body', 'request']);
             const isOwner = _.get(req, ['session', 'userDetails', 'is_owner']);
 

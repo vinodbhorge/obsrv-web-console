@@ -2,6 +2,7 @@ import { NextFunction, Request, Response } from 'express';
 import _ from 'lodash';
 import { fetchDataset, generateJsonSchema, fetchDatasetSourceConfig } from '../services/dataset';
 import { DatasetStatus, DatasetType } from '../types';
+import * as he from 'he';
 
 const getDedupeState = (existing_client_state: Record<string, any>) => (dataset: Record<string, any>) => {
     const dedupeConfig = _.get(dataset, 'dedup_config') || {};
@@ -223,8 +224,8 @@ export default {
     handler: () => async (request: Request, response: Response, next: NextFunction) => {
         let { datasetId } = request.params;
         let { status } = request.query;
-        if (typeof datasetId === 'string') datasetId = datasetId.replace(/[^\w.-]/g, '');
-        if (typeof status === 'string') status = status.replace(/[^\w.-]/g, '');
+        if (typeof datasetId === 'string') datasetId = he.encode(datasetId);
+        if (typeof status === 'string') status = he.encode(status);
         datasetId = status === "Live" ? _.split(datasetId, '.', 1)[0] : datasetId
         try {
             const dataset = await fetchDataset({ datasetId, status });
