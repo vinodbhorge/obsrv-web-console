@@ -1,7 +1,7 @@
-import { NextFunction, Request, Response } from "express";
-import _ from "lodash";
-import { fetchDataset, fetchDraftDataset } from "../services/dataset";
-import { encodeObjectStrings } from "../../shared/utils/xssProtection";
+import { NextFunction, Request, Response } from 'express';
+import _ from 'lodash';
+import { fetchDataset, fetchDraftDataset } from '../services/dataset';
+import { encodeObjectStrings } from '../../shared/utils/xssProtection';
 
 export default {
     name: 'dataset:exists',

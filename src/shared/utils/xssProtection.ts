@@ -5,17 +5,19 @@ import * as he from 'he';
  * @param obj - The object to encode (can be string, array, or object)
  * @returns The object with all string values HTML entity encoded
  */
-export const encodeObjectStrings = (obj: any): any => {
+export const encodeObjectStrings = <T>(obj: T): T => {
     if (typeof obj === 'string') {
-        return he.encode(obj);
+        return he.encode(obj) as T;
     } else if (Array.isArray(obj)) {
-        return obj.map(encodeObjectStrings);
+        return obj.map(encodeObjectStrings) as T;
     } else if (obj !== null && typeof obj === 'object') {
         const encoded: Record<string, any> = {};
         for (const key in obj) {
-            encoded[key] = encodeObjectStrings(obj[key]);
+            if (Object.hasOwn(obj, key)) {
+                encoded[key] = encodeObjectStrings(obj[key]);
+            }
         }
-        return encoded;
+        return encoded as T;
     }
     return obj;
 };
