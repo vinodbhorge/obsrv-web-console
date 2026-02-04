@@ -11,7 +11,7 @@ export const encodeObjectStrings = <T>(obj: T): T => {
     } else if (Array.isArray(obj)) {
         return obj.map(encodeObjectStrings) as T;
     } else if (obj !== null && typeof obj === 'object') {
-        const encoded: Record<string, any> = {};
+        const encoded: Record<string, unknown> = {};
         for (const key in obj) {
             if (Object.hasOwn(obj, key)) {
                 encoded[key] = encodeObjectStrings(obj[key]);
