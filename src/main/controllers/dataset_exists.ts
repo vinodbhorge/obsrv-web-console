@@ -1,7 +1,6 @@
 import { NextFunction, Request, Response } from "express";
+import * as he from "he";
 import { fetchDataset, fetchDraftDataset } from "../services/dataset";
-import _ from "lodash";
-import { getDiff } from "json-difference";
 
 export default {
     name: 'dataset:exists',

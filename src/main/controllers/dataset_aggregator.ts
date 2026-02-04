@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
+import he from 'he';
 import _ from 'lodash';
 import { fetchDataset, generateJsonSchema, fetchDatasetSourceConfig } from '../services/dataset';
 import { DatasetStatus, DatasetType } from '../types';

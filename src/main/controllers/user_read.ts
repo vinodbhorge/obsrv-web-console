@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import _ from 'lodash';
+import he from 'he';
 import userService from '../services/oauthUsers';
 import { transform } from '../../shared/utils/transformResponse';
 import appConfig from '../../shared/resources/appConfig';

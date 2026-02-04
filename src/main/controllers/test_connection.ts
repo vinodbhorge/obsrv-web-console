@@ -1,11 +1,20 @@
 import { NextFunction, Request, Response } from "express";
 import { Kafka } from "kafkajs";
+import he from "he";
 
 export default {
     name: 'connector:test',
     handler: () => async (request: Request, response: Response, next: NextFunction) => {
         try {
             let { kafkaBrokers, topic } = request.body;
+            
+            if (!kafkaBrokers || !topic) {
+                return response.status(400).send({ error: "kafkaBrokers and topic are required" });
+            }
+            
+            kafkaBrokers = he.decode(kafkaBrokers);
+            topic = he.decode(topic);
+            
             const topicsList = await service.getTopics(kafkaBrokers);
             const topicExists = topicsList.includes(topic);
             if (!topicExists) throw new Error("Topic does not exist");
@@ -13,7 +22,7 @@ export default {
             response.status(200).send(result);
         } catch (error: any) {
             console.log(error?.message);
-            next("Failed to establish connection to the client")
+            response.status(500).send({ error: "Failed to establish connection to the client" });
         }
     }
 };
