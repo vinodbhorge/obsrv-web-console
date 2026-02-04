@@ -1,19 +1,16 @@
 import { NextFunction, Request, Response } from "express";
 import { Kafka } from "kafkajs";
-import he from "he";
 
 export default {
     name: 'connector:test',
     handler: () => async (request: Request, response: Response, next: NextFunction) => {
         try {
-            let { kafkaBrokers, topic } = request.body;
+            let topic = (request.body?.topic ?? "").toString().trim();
+            let kafkaBrokers = (request.body?.kafkaBrokers ?? "").toString().trim();
             
             if (!kafkaBrokers || !topic) {
                 return response.status(400).send({ error: "kafkaBrokers and topic are required" });
             }
-            
-            kafkaBrokers = he.encode(kafkaBrokers);
-            topic = he.encode(topic);
             
             const topicsList = await service.getTopics(kafkaBrokers);
             const topicExists = topicsList.includes(topic);
