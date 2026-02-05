@@ -41,62 +41,13 @@ phases:
       - export SONAR_PROJECT="$REPO_NAME"
       - |
         bash -c '
-        # Validate required environment variables
-        if [[ -z "$APP_ID" ]] || [[ -z "$INSTALLATION_ID" ]] || [[ -z "$PRIVATE_KEY_BASE64" ]]; then
-          echo "ERROR: Missing required environment variables (APP_ID, INSTALLATION_ID, or PRIVATE_KEY_BASE64)"
-          exit 1
-        fi
-        
-        # Decode private key with error checking
         PRIVATE_KEY=$(echo "$PRIVATE_KEY_BASE64" | base64 -d)
-        if [[ $? -ne 0 ]]; then
-          echo "ERROR: Failed to decode PRIVATE_KEY_BASE64"
-          exit 1
-        fi
-        
-        # Validate private key format
-        if [[ ! "$PRIVATE_KEY" =~ ^-----BEGIN ]]; then
-          echo "ERROR: Private key is not in valid PEM format"
-          exit 1
-        fi
-        
-        # Create JWT with proper error handling
-        HEADER=$(echo -n "{\"alg\":\"RS256\",\"typ\":\"JWT\"}" | base64 -w 0)
-        IAT=$(date +%s)
-        EXP=$((IAT + 600))
-        PAYLOAD=$(echo -n "{\"iat\":$IAT,\"exp\":$EXP,\"iss\":\"$APP_ID\"}" | base64 -w 0)
-        
-        # Create signature with error checking
-        SIGNATURE=$(echo -n "$HEADER.$PAYLOAD" | openssl dgst -sha256 -sign <(echo "$PRIVATE_KEY") | base64 -w 0)
-        if [[ $? -ne 0 ]]; then
-          echo "ERROR: Failed to create JWT signature. Check if private key is valid."
-          exit 1
-        fi
-        
+        HEADER=$(echo -n "{\"alg\":\"RS256\",\"typ\":\"JWT\"}" | base64 | tr -d "\n")
+        PAYLOAD=$(echo -n "{\"iat\":$(date +%s),\"exp\":$(($(date +%s)+600)),\"iss\":\"$APP_ID\"}" | base64 | tr -d "\n")
+        SIGNATURE=$(echo -n "$HEADER.$PAYLOAD" | openssl dgst -sha256 -sign <(echo "$PRIVATE_KEY") | base64 | tr -d "\n")
         JWT="$HEADER.$PAYLOAD.$SIGNATURE"
-        
-        # Make API call with better error handling
-        RESPONSE=$(curl -s -w "\n%{http_code}" -X POST \
-          -H "Authorization: Bearer $JWT" \
-          -H "Accept: application/vnd.github+json" \
-          "https://api.github.com/app/installations/$INSTALLATION_ID/access_tokens")
-        
-        HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
-        BODY=$(echo "$RESPONSE" | head -n -1)
-        
-        if [[ "$HTTP_CODE" != "201" ]]; then
-          echo "ERROR: GitHub API returned HTTP $HTTP_CODE"
-          echo "Response: $BODY"
-          exit 1
-        fi
-        
-        ACCESS_TOKEN=$(echo "$BODY" | jq -r ".token")
-        if [[ -z "$ACCESS_TOKEN" ]] || [[ "$ACCESS_TOKEN" == "null" ]]; then
-          echo "ERROR: Failed to extract access token from GitHub API response"
-          echo "Response: $BODY"
-          exit 1
-        fi
-        
+        ACCESS_TOKEN=$(curl -s -X POST -H "Authorization: Bearer $JWT" -H "Accept: application/vnd.github+json" "https://api.github.com/app/installations/$INSTALLATION_ID/access_tokens" | jq -r ".token")
+        if [[ -z "$ACCESS_TOKEN" ]] || [[ "$ACCESS_TOKEN" == "null" ]]; then echo "Error: Failed to generate access token."; exit 1; fi
         echo "Access token generated successfully"
         git config --global user.email "noreply@github.com"
         git config --global user.name "flowsource-integration"
