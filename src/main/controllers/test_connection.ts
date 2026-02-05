@@ -9,16 +9,19 @@ export default {
             let kafkaBrokers = (request.body?.kafkaBrokers ?? "").toString().trim();
             
             if (!kafkaBrokers || !topic) {
+                response.setHeader('Content-Type', 'application/json');
                 return response.status(400).send({ error: "kafkaBrokers and topic are required" });
             }
             
             const topicsList = await service.getTopics(kafkaBrokers);
             const topicExists = topicsList.includes(topic);
             if (!topicExists) throw new Error("Topic does not exist");
-            const result = { connectionEstablished: true, topicExists: topicExists }
+            const result = { connectionEstablished: true, topicExists: topicExists };
+            response.setHeader('Content-Type', 'application/json');
             response.status(200).send(result);
         } catch (error: any) {
             console.log(error?.message);
+            response.setHeader('Content-Type', 'application/json');
             response.status(500).send({ error: "Failed to establish connection to the client" });
         }
     }
