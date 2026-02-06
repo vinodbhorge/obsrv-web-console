@@ -1,12 +1,13 @@
 import { NextFunction, Request, Response } from "express";
 import { Kafka } from "kafkajs";
+import * as _ from "lodash";
 
 export default {
     name: 'connector:test',
     handler: () => async (request: Request, response: Response, next: NextFunction) => {
         try {
-            let topic = (request.body?.topic ?? "").toString().trim();
-            let kafkaBrokers = (request.body?.kafkaBrokers ?? "").toString().trim();
+            const topic = _.get(request.body, 'topic', "").toString().trim();
+            const kafkaBrokers = _.get(request.body, 'kafkaBrokers', "").toString().trim();
             
             if (!kafkaBrokers || !topic) {
                 response.setHeader('Content-Type', 'application/json');
