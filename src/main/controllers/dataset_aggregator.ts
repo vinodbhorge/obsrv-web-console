@@ -2,7 +2,6 @@ import { NextFunction, Request, Response } from 'express';
 import _ from 'lodash';
 import { fetchDataset, generateJsonSchema, fetchDatasetSourceConfig } from '../services/dataset';
 import { DatasetStatus, DatasetType } from '../types';
-import { encodeObjectStrings } from '../../shared/utils/xssProtection';
 
 const getDedupeState = (existing_client_state: Record<string, any>) => (dataset: Record<string, any>) => {
     const dedupeConfig = _.get(dataset, 'dedup_config') || {};
@@ -241,7 +240,7 @@ export default {
             const datasetSourceConfigs = await fetchDatasetSourceConfig(payload);
             const context = { dataset, transformations, datasetSourceConfigs };
             const state = await generateDatasetState(context);
-            response.status(200).json(encodeObjectStrings(state))
+            response.status(200).json(state)
         } catch (error) {
             next(error);
         }

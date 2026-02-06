@@ -3,7 +3,6 @@ import _ from 'lodash';
 import userService from '../services/oauthUsers';
 import { transform } from '../../shared/utils/transformResponse';
 import appConfig from '../../shared/resources/appConfig';
-import { encodeObjectStrings } from '../../shared/utils/xssProtection';
 
 const authenticationType = appConfig.AUTHENTICATION_TYPE;
 
@@ -38,13 +37,10 @@ export default {
             const sessionUserName = sessionUserDetails?.sessionUserName;
             const user = await userService.find({ user_name: sessionUserName });
             const { password, ...userInfo } = user;
-            
-            // Encode user info to prevent XSS
-            const encodedUserInfo = encodeObjectStrings(userInfo);
-            
+
             const responseData = {
                 id: 'api.user.read',
-                result: encodedUserInfo,
+                result: userInfo,
             };
             const { fields } = _.get(request, ['query']);
             const includeToken = _.toLower(_.toString(fields)) === 'user_token';
