@@ -17,6 +17,7 @@ export default {
             });
 
             const responseData = { data: usersList, count: _.size(usersList) };
+            response.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
             response.status(200).json(transform({ id: apiId, result: responseData }));
         } catch (error) {
             if (error === 'user_not_found') {

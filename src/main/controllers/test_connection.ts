@@ -5,6 +5,7 @@ import * as _ from "lodash";
 export default {
     name: 'connector:test',
     handler: () => async (request: Request, response: Response, next: NextFunction) => {
+        response.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
         try {
             const topic = _.get(request.body, 'topic', "").toString().trim();
             const kafkaBrokers = _.get(request.body, 'kafkaBrokers', "").toString().trim();

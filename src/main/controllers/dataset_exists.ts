@@ -6,6 +6,7 @@ export default {
     name: 'dataset:exists',
     handler: () => async (request: Request, response: Response, next: NextFunction) => {
         const datasetId = _.get(request.params, 'datasetId');
+        response.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
         try {
             const liveDataset = await Promise.allSettled([fetchDataset({ datasetId })])
             if (liveDataset[0].status === 'fulfilled') {

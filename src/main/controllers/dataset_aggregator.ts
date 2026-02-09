@@ -225,6 +225,7 @@ export default {
         let status = _.get(request, 'query.status');
         
         datasetId = status === "Live" ? _.split(datasetId, '.', 1)[0] : datasetId
+        response.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
         try {
             const dataset = await fetchDataset({ datasetId, status });
             const payload = {
