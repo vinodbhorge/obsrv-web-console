@@ -157,19 +157,19 @@ phases:
   build:
     commands:
       - |
-        if [ "$RUN_BLACKDUCK" = "true" ]
-        then
-          RELEASE_NAME="PR"
-          export RELEASE_NAME
-          bash /tmp/lms-cicd-scripts/utility/script/blackduck-scan.sh
-        else
-          echo "...........* SKIPPING BLACKDUCK SCAN *..........."
-        fi
-       - IMAGE_TAG=$PR_NUMBER
-       - export IMAGE_TAG
-       - echo "Building the Docker image...$REPO_NAME:$IMAGE_TAG"
-       - docker build -t $REPO_NAME:$IMAGE_TAG .
-       - |
+          if [ "$RUN_BLACKDUCK" = "true" ]
+          then
+            RELEASE_NAME="PR"
+            export RELEASE_NAME
+            bash /tmp/lms-cicd-scripts/utility/script/blackduck-scan.sh
+          else
+            echo "...........* SKIPPING BLACKDUCK SCAN *..........."
+          fi
+      - IMAGE_TAG=$PR_NUMBER
+      - export IMAGE_TAG
+      - echo "Building the Docker image...$REPO_NAME:$IMAGE_TAG"
+      - docker build -t $REPO_NAME:$IMAGE_TAG .
+      - |
           echo "...........* PRISMA CLOUD (TWISTCLI) SCAN BLOCK  *.........."
           # Always run Prisma scan for Docker image
           bash /tmp/lms-cicd-scripts/utility/script/twistcli-scan.sh
