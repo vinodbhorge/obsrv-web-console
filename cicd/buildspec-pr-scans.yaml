@@ -161,6 +161,7 @@ phases:
       - |
           if [ "$RUN_BLACKDUCK" = "true" ]
           then
+            cd web-console-v2 && npm install && cd ..
             RELEASE_NAME="PR"
             export RELEASE_NAME
             bash /tmp/lms-cicd-scripts/utility/script/blackduck-scan.sh
