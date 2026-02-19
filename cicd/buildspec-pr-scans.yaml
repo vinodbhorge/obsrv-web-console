@@ -145,6 +145,7 @@ phases:
       - npm install
       - echo "No gradle build. Skipping unit tests."
       - PR_NUMBER=$(echo $CODEBUILD_SOURCE_VERSION | sed 's/pr\///')
+      - export PR_NUMBER
       - |
         echo "...........* RUNNING SONAR SCAN *.........."
         if [ "$RUN_SONARSCAN" = "true" ]
@@ -165,21 +166,30 @@ phases:
         else
           echo "...........* SKIPPING BLACKDUCK SCAN *..........."
         fi
-      # - IMAGE_TAG=$PR_NUMBER
-      # - export IMAGE_TAG
-      # - echo "Building the Docker image...$REPO_NAME:$IMAGE_TAG"
-      # - docker build -t $REPO_NAME:$IMAGE_TAG .
-      # - |
-      #   echo "...........* TWISTCLI  SCAN BLOCK  *.........."
-      #   if [ "$RUN_TLCLISCAN" = "true" ]
-      #   then
-      #     bash /tmp/lms-cicd-scripts/utility/script/twistcli-scan.sh
-      #   else
-      #     echo "...........* SKIPPING TWISTCLI SCAN *.........."
-      #   fi
+      - IMAGE_TAG=$PR_NUMBER
+      - export IMAGE_TAG
+      - echo "Building the Docker image...$REPO_NAME:$IMAGE_TAG"
+      - docker build -t $REPO_NAME:$IMAGE_TAG .
+      - |
+        echo "...........* PRISMA SCAN BLOCK  *.........."
+        if [ "$RUN_TLCLISCAN" = "true" ]
+        then
+          # Ensure jq is installed for scan result parsing
+          if ! command -v jq >/dev/null 2>&1; then
+            echo "jq not found, installing jq..."
+            apk add --no-cache jq
+          fi
+          bash /tmp/lms-cicd-scripts/utility/script/twistcli-scan.sh
+        else
+          echo "...........* SKIPPING PRISMA SCAN *.........."
+        fi
   post_build:
     commands:
+      - |
+        if [ -n "$PR_NUMBER" ]; then
+          bash /tmp/lms-cicd-scripts/utility/script/pr-scans-results-comment.sh
+        else
+          echo "No PR number found, skipping PR scan results comment."
+        fi
 
-      - bash /tmp/lms-cicd-scripts/utility/script/pr-scans-results-comment.sh
-      
-      
+
