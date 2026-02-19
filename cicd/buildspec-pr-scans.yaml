@@ -147,6 +147,7 @@ phases:
       - npm install
       - echo "No gradle build. Skipping unit tests."
       - PR_NUMBER=$(echo $CODEBUILD_SOURCE_VERSION | sed 's/pr\///')
+      - export PR_NUMBER
       - |
         echo "...........* RUNNING SONAR SCAN *.........."
         if [ "$RUN_SONARSCAN" = "true" ]
@@ -179,5 +180,12 @@ phases:
           bash /tmp/lms-cicd-scripts/utility/script/twistcli-scan.sh
   post_build:
     commands:
+      - |
+        if [ -n "$PR_NUMBER" ]; then
+          bash /tmp/lms-cicd-scripts/utility/script/pr-scans-results-comment.sh
+        else
+          echo "No PR number found, skipping PR scan results comment."
+        fi
+
 
       - bash /tmp/lms-cicd-scripts/utility/script/pr-scans-results-comment.sh
