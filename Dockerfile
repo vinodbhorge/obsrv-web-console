@@ -1,6 +1,7 @@
 
 # Stage 1 - Build the React client v2
 FROM --platform=linux/amd64 node:23.4-alpine AS clientv2-build
+RUN apk upgrade --no-cache
 WORKDIR /opt/app/web-console-v2
 COPY ./web-console-v2/package.json .
 RUN npm install --legacy-peer-deps
@@ -9,6 +10,7 @@ RUN npm run build
 
 # Stage 2 - Run the Node.js server
 FROM --platform=linux/amd64 node:23.4-alpine AS server-build
+RUN apk upgrade --no-cache
 WORKDIR /opt/app/server
 COPY ./package.json .
 RUN npm install
