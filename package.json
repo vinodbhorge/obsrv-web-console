@@ -18,7 +18,7 @@
   "author": "ravinder kumar",
   "dependencies": {
     "@types/randomstring": "^1.1.8",
-    "ajv": "^8.12.0",
+    "ajv": ">=8.18.0",
     "axios": "^1.2.3",
     "bcryptjs": "^2.4.3",
     "connect-ensure-login": "^0.1.1",
@@ -110,7 +110,6 @@
     "semver": "^7.5.3",
     "lodash": "^4.17.21",
     "tar": ">=7.5.8",
-    "minimatch": ">=10.2.1",
-    "ajv": ">=8.18.0"
+    "minimatch": ">=10.2.1"
   }
 }
