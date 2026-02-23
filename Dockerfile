@@ -29,6 +29,9 @@ RUN npm install -g npm@11.10.0 \
  && npm pack tar@7.5.8 \
  && tar -xzf tar-7.5.8.tgz -C /usr/local/lib/node_modules/npm/node_modules/tar --strip-components=1 \
  && rm tar-7.5.8.tgz \
+ && npm pack minimatch@10.2.1 \
+ && tar -xzf minimatch-10.2.1.tgz -C /usr/local/lib/node_modules/npm/node_modules/minimatch --strip-components=1 \
+ && rm minimatch-10.2.1.tgz \
  && npm cache clean --force
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates openssl \
