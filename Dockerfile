@@ -2,6 +2,7 @@
 # Stage 1 - Build the React client and Node.js server
 FROM --platform=linux/amd64 node:24.13.1-slim AS build
 RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates openssl \
  && apt-get upgrade -y \
  && rm -rf /var/lib/apt/lists/*
 
@@ -30,6 +31,7 @@ RUN npm install -g npm@11.10.0 \
  && rm tar-7.5.8.tgz \
  && npm cache clean --force
 RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates openssl \
  && apt-get upgrade -y \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /opt/app/server

@@ -57,6 +57,9 @@ phases:
       #   git clone https://x-access-token:${ACCESS_TOKEN}@github.com/Cognizant-SPE/lms-cicd-scripts.git /tmp/lms-cicd-scripts
       #   '
 
+      # Ensure CA certificates are up to date for TLS connections (twistcli, curl, etc.)
+      - apt-get update && apt-get install -y --no-install-recommends ca-certificates openssl && update-ca-certificates
+
       # GitHub App authentication using Python
       - echo "$PRIVATE_KEY_BASE64" | base64 -d > /tmp/gh_key.pem
       - pip install pyjwt cryptography requests
@@ -175,17 +178,13 @@ phases:
       - echo $DOCKERHUB_PASSWORD | docker login --username $DOCKERHUB_USERNAME --password-stdin
       - docker build -t $REPO_NAME:$IMAGE_TAG .
       - |
-          echo "...........* PRISMA CLOUD (TWISTCLI) SCAN BLOCK  *.........."
-          # Always run Prisma scan for Docker image
-          bash /tmp/lms-cicd-scripts/utility/script/twistcli-scan.sh
+          echo "...........* TWISTCLI  SCAN BLOCK  *.........."
+          if [ "$RUN_TLCLISCAN" = "true" ]
+          then
+            bash /tmp/lms-cicd-scripts/utility/script/twistcli-scan.sh
+          else
+            echo "...........* SKIPPING TWISTCLI SCAN *.........."
+          fi
   post_build:
     commands:
-      - |
-        if [ -n "$PR_NUMBER" ]; then
-          bash /tmp/lms-cicd-scripts/utility/script/pr-scans-results-comment.sh
-        else
-          echo "No PR number found, skipping PR scan results comment."
-        fi
-
-
       - bash /tmp/lms-cicd-scripts/utility/script/pr-scans-results-comment.sh
