@@ -30,9 +30,11 @@ RUN npm install -g npm@11.10.0 \
  && tar -xzf tar-7.5.8.tgz -C /usr/local/lib/node_modules/npm/node_modules/tar --strip-components=1 \
  && rm tar-7.5.8.tgz \
  && npm pack minimatch@10.2.1 \
+ && npm cache clean --force \
+ && cp -r /usr/local/lib/node_modules/npm/node_modules/minimatch/node_modules /tmp/minimatch_nm 2>/dev/null || true \
  && tar -xzf minimatch-10.2.1.tgz -C /usr/local/lib/node_modules/npm/node_modules/minimatch --strip-components=1 \
- && rm minimatch-10.2.1.tgz \
- && npm cache clean --force
+ && cp -r /tmp/minimatch_nm /usr/local/lib/node_modules/npm/node_modules/minimatch/node_modules 2>/dev/null || true \
+ && rm -rf /tmp/minimatch_nm minimatch-10.2.1.tgz
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates openssl \
  && apt-get upgrade -y \
