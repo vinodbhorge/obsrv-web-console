@@ -9,7 +9,9 @@
     "lint:fix": "eslint --fix .",
     "prettier": "prettier --check .",
     "prettier:fix": "prettier --write .",
-    "start": "ts-node ./src"
+    "build": "tsc",
+    "start": "ts-node ./src",
+    "start:prod": "node ./dist/index.js"
   },
   "repository": {
     "type": "git",

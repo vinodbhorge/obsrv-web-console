@@ -18,8 +18,9 @@ WORKDIR /opt/app/server
 COPY ./package.json .
 RUN npm install
 COPY . .
+RUN npm run build
 COPY LICENSE /opt/app/LICENSE
-RUN cp -r /opt/app/web-console-v2/build /opt/app/server/src/build
+RUN cp -r /opt/app/web-console-v2/build /opt/app/server/dist/build
 RUN rm -rf /opt/app/server/web-console-v2
 RUN npm prune --omit=dev
 
@@ -42,4 +43,4 @@ RUN apt-get update \
 WORKDIR /opt/app/server
 COPY --from=build /opt/app/server /opt/app/server
 COPY --from=build /opt/app/LICENSE /opt/app/LICENSE
-CMD ["npm", "run", "start"]
+CMD ["npm", "run", "start:prod"]
