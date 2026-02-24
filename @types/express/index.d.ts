@@ -11,11 +11,13 @@ declare module 'express-session' {
   }
 }
 
-declare namespace Express {
-  export interface Request {
-    responsePayload: Record<string, any>;
+declare global {
+  namespace Express {
+    interface Request {
+      responsePayload: Record<string, any>;
+    }
   }
 }
 
-declare module 'passport-activedirectory';
+export {};
 
