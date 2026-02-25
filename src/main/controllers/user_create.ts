@@ -26,7 +26,7 @@ export default {
             _.set(userRequest, 'created_by', userId);
             _.set(userRequest, 'updated_by', userId);
             if (authenticationType === 'keycloak') {
-                const keycloakToken = JSON.parse(req?.session['keycloak-token']);
+                const keycloakToken = JSON.parse(req?.session['keycloak-token'] || '{}');
                 const access_token = keycloakToken.access_token;
                 const result = await userCreateWithKeycloak(access_token, userRequest);
                 res.status(200).json(transform({ id: apiId, result: { id: result.id, user_name: result.user_name } }));
