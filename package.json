@@ -40,7 +40,7 @@
     "jsonwebtoken": "^9.0.1",
     "kafkajs": "^2.2.4",
     "keycloak-connect": "^26.0.5",
-    "lodash": "^4.17.21",
+    "lodash": "^4.17.23",
     "lodash-es": "^4.17.21",
     "morgan": "^1.10.0",
     "oauth2orize": "^1.11.1",
@@ -107,9 +107,13 @@
   },
   "overrides": {
     "semver": "^7.5.3",
-    "lodash": "^4.17.21",
     "tar": ">=7.5.8",
     "minimatch": ">=10.2.1",
-    "bn.js": ">=5.2.3"
+    "bn.js": ">=5.2.3",
+    "css-what": ">=5.1.0",
+    "nth-check": ">=2.1.1",
+    "serialize-javascript": ">=6.0.1",
+    "@tootallnate/once": ">=2.0.0",
+    "underscore": ">=1.13.8"
   }
 }
