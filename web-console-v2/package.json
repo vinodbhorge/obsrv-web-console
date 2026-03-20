@@ -36,10 +36,10 @@
     "formik": "2.4.6",
     "framer-motion": "^12.0.0-alpha.2",
     "history": "^5.3.0",
-    "jsonata": "2.0.2",
+    "jsonata": "2.0.4",
     "jsoneditor": "^9.10.4",
     "jsoneditor-react": "^3.1.2",
-    "lodash": "4.17.21",
+    "lodash": "4.17.23",
     "lottie-web": "^5.12.2",
     "match-sorter": "^6.3.1",
     "material-react-table": "^3.0.1",
@@ -47,10 +47,10 @@
     "moment": "2.30.1",
     "pretty-bytes": "^6.1.1",
     "pretty-ms": "^9.1.0",
-    "react": "19.0.1",
+    "react": "19.2.4",
     "react-apexcharts": "^1.4.1",
     "react-device-detect": "^2.2.2",
-    "react-dom": "19.0.1",
+    "react-dom": "19.2.4",
     "react-dropzone": "14.2.3",
     "react-gauge-chart": "^0.5.1",
     "react-intl": "7.0.2",
@@ -81,8 +81,15 @@
     ]
   },
   "overrides": {
-    "tar": ">=7.5.8",
-    "minimatch": ">=10.2.1"
+    "tar": ">=7.5.11",
+    "minimatch": ">=10.2.1",
+    "css-what": ">=5.1.0",
+    "nth-check": ">=2.1.1",
+    "postcss": ">=8.4.49",
+    "serialize-javascript": ">=6.0.1",
+    "@tootallnate/once": ">=2.0.0",
+    "webpack-dev-server": ">=5.2.1",
+    "underscore": ">=1.13.8"
   },
   "browserslist": {
     "production": [
